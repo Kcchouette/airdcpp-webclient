@@ -49,7 +49,7 @@ public:
 
 	// One-shot FileIndex migration to case-sensitive keys (share paths only, no FS access).
 	// Safe to call only when the share tree is loaded; no-op if already migrated.
-	void migrateCaseKeys() noexcept;
+	void migrateCaseKeys(const StepFunction& aStepF) noexcept;
 
 	bool checkTTH(const string& aFilePath, HashedFile& fi_) noexcept;
 

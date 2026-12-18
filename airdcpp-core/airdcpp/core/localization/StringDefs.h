@@ -832,6 +832,7 @@ enum Strings { // @DontAdd
 	MESSAGES_SENT_THROUGH_REMOTE, // "Messages are now sent through the hub %1% (changed by the remote users)"
 	MESSAGE_SEEN, // "Message seen"
 	MIDNIGHT, // "Midnight"
+	MIGRATING_FILE_INDEX, // "Migrating file index"
 	MINIMUM_LEN, // "Minimum length"
 	MINIMUM_SEARCH_INTERVAL, // "Minimum search interval"
 	MINIMUM_UPDATE_INTERVAL_MIN, // "Minimum update interval (in minutes)"

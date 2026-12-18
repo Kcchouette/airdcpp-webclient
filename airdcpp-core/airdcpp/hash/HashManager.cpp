@@ -136,9 +136,9 @@ void HashManager::renameFileThrow(const string& aOldPath, const string& aNewPath
 	return store->renameFileThrow(aOldPath, aNewPath);
 }
 
-void HashManager::migrateFileIndexCaseKeys() noexcept {
+void HashManager::migrateFileIndexCaseKeys(const StepFunction& aStepF) noexcept {
 	HashPauser pauser;
-	store->migrateCaseKeys();
+	store->migrateCaseKeys(aStepF);
 }
 
 bool HashManager::getTree(const TTHValue& aRoot, TigerTree& tt_) noexcept {

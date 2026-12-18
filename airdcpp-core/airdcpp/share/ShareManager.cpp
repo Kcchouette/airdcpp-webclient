@@ -102,7 +102,7 @@ void ShareManager::startup(StartupLoader& aLoader) noexcept {
 		// Share roots are loaded: one-shot rewrite of legacy lowercase FileIndex keys (issue #545).
 		// loadCache() also returns true with zero roots (fresh install / all roots removed);
 		// migrating then would treat every entry as non-shared and wipe the index.
-		HashManager::getInstance()->migrateFileIndexCaseKeys();
+		HashManager::getInstance()->migrateFileIndexCaseKeys(aLoader.stepF);
 	}
 
 	aLoader.addPostLoadTask([refreshScheduled, this] {

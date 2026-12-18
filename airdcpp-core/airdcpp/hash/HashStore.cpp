@@ -375,7 +375,7 @@ bool HashStore::getFileInfo(const string& aFilePath, HashedFile& fi_) noexcept {
 	return false;
 }
 
-void HashStore::migrateCaseKeys() noexcept {
+void HashStore::migrateCaseKeys(const StepFunction& aStepF) noexcept {
 	if (!fileDb) {
 		return;
 	}
@@ -383,6 +383,10 @@ void HashStore::migrateCaseKeys() noexcept {
 	auto marker = fileDb->getPath() + "CASEKEYS_MIGRATED";
 	if (PathUtil::fileExists(marker)) {
 		return;
+	}
+
+	if (aStepF) {
+		aStepF(STRING(MIGRATING_FILE_INDEX));
 	}
 
 	size_t kept = 0;

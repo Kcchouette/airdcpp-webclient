@@ -59,7 +59,7 @@ public:
 	void getFileInfo(const string& aFilePath, HashedFile& aFileInfo);
 
 	// Migrate FileIndex keys to case-sensitive paths (call only after share tree load)
-	void migrateFileIndexCaseKeys() noexcept;
+	void migrateFileIndexCaseKeys(const StepFunction& aStepF) noexcept;
 
 	bool getTree(const TTHValue& root, TigerTree& tt) noexcept;
 
